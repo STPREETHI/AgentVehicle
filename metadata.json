@@ -1,0 +1,5 @@
+{
+  "name": "Agent Vehicle",
+  "description": "An AI-powered predictive maintenance system that analyzes vehicle data to predict failures, send alerts, and automatically book service appointments.",
+  "requestFramePermissions": []
+}
