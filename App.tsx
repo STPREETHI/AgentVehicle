@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   Activity, 
@@ -30,7 +29,7 @@ import {
 } from 'lucide-react';
 import { format, addMonths, subMonths } from 'date-fns';
 import { SensorData, PredictionResult, ServiceCenter, ChatMessage, AppView, MaintenanceRecord, DrivingScore, AgentLog } from './types';
-import { EngineTempChart, BatteryChart, OilPressureChart } from './components/Charts';
+import { EngineTempChart, BatteryChart, OilPressureChart, RpmChart } from './components/Charts';
 import ServiceModal from './components/ServiceModal';
 import { analyzeVehicleHealth, sendChatMessage } from './services/geminiService';
 
@@ -588,6 +587,15 @@ const App: React.FC = () => {
                   </h3>
                   <EngineTempChart data={sensorHistory} />
                 </div>
+
+                {/* New RPM Chart */}
+                <div className="bg-slate-800/50 border border-slate-700 rounded-xl p-6">
+                  <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
+                    <TrendingUp className="w-5 h-5 mr-2 text-cyan-400" /> Engine RPM Analysis
+                  </h3>
+                  <RpmChart data={sensorHistory} />
+                </div>
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                    <div className="bg-slate-800/50 border border-slate-700 rounded-xl p-6">
                     <h3 className="text-sm font-semibold text-white mb-4 flex items-center">
